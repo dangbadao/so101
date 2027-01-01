@@ -45,6 +45,15 @@ def build_tabletop_model(recolor_arm: bool = True) -> mujoco.MjModel:
         if body is not None:
             body.pos = pos
 
+    # 45-degree camera on the opposite side of the arm looking at (0.22, 0, 0).
+    # Added here (instead of editing so101_tabletop.xml) to keep upstream XML clean.
+    spec.worldbody.add_camera(
+        name="front_45",
+        pos=[0.50, 0.0, 0.28],
+        xyaxes=[0.0, 1.0, 0.0, -0.7071, 0.0, 0.7071],
+        fovy=60,
+    )
+
     if spec.site(MOUNT_SITE) is not None:
         spec.attach(arm, site=MOUNT_SITE, prefix="")
     else:
