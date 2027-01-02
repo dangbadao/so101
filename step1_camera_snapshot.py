@@ -11,7 +11,7 @@ OUT_DIR = Path(__file__).resolve().parent
 JOINTS = ("shoulder_pan", "shoulder_lift", "elbow_flex", "wrist_flex", "wrist_roll", "gripper")
 # Same folded HOME pose as env.py: degrees for arm joints, 0-100 for gripper.
 HOME = (0.0, -60.0, 60.0, 35.0, 0.0, 30.0)
-CAMERAS = ("front", "front_45")
+CAMERA = ("front")
 
 
 def main() -> None:
@@ -39,12 +39,11 @@ def main() -> None:
     renderer = mujoco.Renderer(model, height=480, width=640)
 
     # 5. Capture from each camera so we can compare which sees all 4 cubes best.
-    for cam in CAMERAS:
-        renderer.update_scene(data, camera=cam)
-        rgb = renderer.render()
-        out_path = OUT_DIR / f"{cam}_view.png"
-        Image.fromarray(rgb).save(out_path)
-        print(f"[{cam}] shape={rgb.shape}, saved to: {out_path}")
+    renderer.update_scene(data, camera="front")
+    rgb = renderer.render()
+    out_path = OUT_DIR / "front_view.png"
+    Image.fromarray(rgb).save(out_path)
+    print(f"[front] shape={rgb.shape}, saved to: {out_path}")
 
     renderer.close()
 
